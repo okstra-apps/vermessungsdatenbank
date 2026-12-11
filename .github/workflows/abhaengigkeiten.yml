@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 interactive instruments GmbH
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Meldet den vollständigen Abhängigkeitsbaum des Gradle-Baus an GitHub, auch die
+# transitiven Abhängigkeiten. Ohne ihn kennen Abhängigkeitsgraph und Dependabot-Warnungen
+# nur, was direkt in den Gradle-Dateien steht.
+# Actions sind auf Commits festgelegt; die Version steht jeweils dahinter.
+
+name: Abhängigkeiten
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  abhaengigkeiten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write   # zum Übermitteln des Abhängigkeitsbaums
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 25
+      # Das Plugin, das den Baum ermittelt, steht nicht in gradle/verification-metadata.xml;
+      # daher nur warnen statt abbrechen. Gebaut wird hier nichts.
+      - uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          additional-arguments: -PoklabiVariante=release --dependency-verification=lenient

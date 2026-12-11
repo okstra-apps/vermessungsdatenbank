@@ -1,0 +1,46 @@
+# SPDX-FileCopyrightText: 2026 interactive instruments GmbH
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+# Updates der Abhängigkeiten durch Dependabot (CONTRIBUTING.md, Abschnitt
+# „Abhängigkeiten“). Sicherheitsupdates kommen unabhängig davon, sobald eine Warnung
+# vorliegt. Nicht erfasst werden die Basisbilder im Container/Dockerfile (als ARG
+# angegeben) und das OKLABI-Release; sie bleiben Handarbeit.
+#
+# Pull-Requests mit neuen Bibliotheken bestehen den Bau erst, wenn die Prüfsummen in
+# gradle/verification-metadata.xml nachgetragen sind; das aktualisiert Dependabot nicht.
+
+version: 2
+
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # neue Versionen erst nach einer Woche, falls eine zurückgezogen wird
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "Actions:"
+
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    # alle Updates ohne neue Hauptversion in einem Pull-Request, damit die Prüfsummen nur
+    # einmal nachzutragen sind
+    groups:
+      gradle:
+        update-types: [minor, patch]
+    ignore:
+      # Servlet-API und Datenbank-Pool müssen zum Tomcat im Image passen
+      # (TOMCAT_BILD im Container/Dockerfile); eine neue Hauptversion des Tomcat ist eine
+      # neue Hauptversion der Vermessungsdatenbank.
+      - dependency-name: "org.apache.tomcat:*"
+        update-types: [version-update:semver-major]
+    commit-message:
+      prefix: "Gradle:"
