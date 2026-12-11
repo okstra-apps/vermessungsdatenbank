@@ -33,7 +33,7 @@ Zu den Antworten:
 
 * GET-Antworten tragen `Content-Type: text/json` (bzw. `text/xml` bei Klartext),
   Auftragslisten `text/html`, `Areas` und `DeleteJob` `text/plain`, entladene Dateien
-  `text/xml; charset=<Zeichensatz aus dem Kopf der Datei>` bzw. `application/x-gzip`. POST-Antworten haben keinen `Content-Type`.
+  `text/xml; charset=<Zeichensatz aus dem Kopf der Datei>` bzw. `application/x-gzip`. POST-Antworten haben keinen `Content-Type`, aber `X-Content-Type-Options: nosniff`.
 * Fehlermeldungen in Antworten auf POST verwenden HTML-Entitäten für Umlaute
   (`unvollst&auml;ndig`); die übrigen Meldungen enthalten die Umlaute unverändert.
 * Anführungszeichen in Meldungen werden in JSON als `""` wiedergegeben, Backslashes und

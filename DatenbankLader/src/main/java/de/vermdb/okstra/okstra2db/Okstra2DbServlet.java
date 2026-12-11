@@ -2359,6 +2359,9 @@ public class Okstra2DbServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request,
             HttpServletResponse response) throws ServletException {
+        // Die Antworten haben keinen Content-Type und können Eingaben enthalten; der Browser
+        // soll sie nicht als HTML deuten.
+        response.setHeader("X-Content-Type-Options", "nosniff");
         try {
             // Request auslesen; Datei(en) speichern, Modus auslesen, beides in einem Objekt zurückgeben
             final PostRequestContent reqData = fileUpload(request);

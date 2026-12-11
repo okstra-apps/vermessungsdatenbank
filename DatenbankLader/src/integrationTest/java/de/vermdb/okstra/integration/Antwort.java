@@ -17,9 +17,10 @@ import java.util.zip.GZIPInputStream;
  * HTTP-Antwort des Dienstes.
  * @param status HTTP-Status
  * @param typ Content-Type
+ * @param typOptionen X-Content-Type-Options, leer ohne die Kopfzeile
  * @param inhalt Rumpf
  */
-record Antwort(int status, String typ, byte[] inhalt) {
+record Antwort(int status, String typ, String typOptionen, byte[] inhalt) {
 
     private static final Pattern ZEICHENSATZ = Pattern.compile("charset=([^;\\s]+)", Pattern.CASE_INSENSITIVE);
 
