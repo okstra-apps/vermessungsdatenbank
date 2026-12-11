@@ -240,6 +240,9 @@ class LadenIT {
         Antwort a = u.multipart(Map.of("pruefeDatei", "1", "SID", "ohnef22", "f1", "XML", "f7", "3.5",
                 "f8", "Sachsen-Anhalt", "f20", "laden"), u.testdatei("beispiel.xml"));
         assertEquals(500, a.status(), a.text());
+        // Fehlerseite des Tomcat ohne Stacktrace und Version (ErrorReportValve im Image)
+        assertFalse(a.text().contains("Exception"), a.text());
+        assertFalse(a.text().contains("Apache Tomcat/"), a.text());
     }
 
     // ------------------------------------------------------------------ Hilfen

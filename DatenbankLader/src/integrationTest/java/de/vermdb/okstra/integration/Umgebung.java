@@ -217,7 +217,8 @@ final class Umgebung {
         try {
             HttpResponse<byte[]> r = http.send(anfrage.timeout(Duration.ofMinutes(3)).build(),
                     HttpResponse.BodyHandlers.ofByteArray());
-            return new Antwort(r.statusCode(), r.headers().firstValue("Content-Type").orElse(""), r.body());
+            return new Antwort(r.statusCode(), r.headers().firstValue("Content-Type").orElse(""),
+                    r.headers().firstValue("X-Content-Type-Options").orElse(""), r.body());
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         } catch (InterruptedException e) {

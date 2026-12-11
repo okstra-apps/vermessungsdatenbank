@@ -166,6 +166,8 @@ class EntladenIT {
                 "Auftrag", String.valueOf(auftrag), "f4", "12.11.2026", "username", "test"));
         assertEquals(200, a.status());
         assertTrue(a.erfolg(), a.text());
+        // POST-Antworten haben keinen Content-Type; der Browser soll keinen raten
+        assertEquals("nosniff", a.typOptionen());
         assertEquals("success", u.warteAufEntladen("easync"));
         Antwort datei = u.abrufen("/vermdb/download/easync/OkstraUnload.xml");
         assertEquals(200, datei.status());
