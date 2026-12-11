@@ -83,6 +83,8 @@ Texte in `doku/` mitzuziehen. Von Hand gegen eine laufende Installation wie in
 
       GRADLE_USER_HOME=$(mktemp -d) ./gradlew --write-verification-metadata sha256 build
 
+* **Updates durch Dependabot.** Neue Versionen der Bibliotheken und der GitHub Actions schlägt Dependabot monatlich in je einem Pull-Request vor, Sicherheitsupdates sofort (`.github/dependabot.yml`). Die Prüfsummen trägt Dependabot nicht nach: im Zweig des Pull-Requests wie oben neu schreiben, durchsehen und mit `git commit -s` dazulegen. Die Basisbilder in `Container/Dockerfile` und das OKLABI-Release bleiben Handarbeit; bei einem Update des Tomcat sind `TOMCAT_BILD` und die Tomcat-Bibliotheken in `DatenbankLader/build.gradle.kts` zusammen zu ändern.
+
 * **OKLABI und `OkstraSqlUtil`** gehören der Bundesanstalt für Straßen- und Verkehrswesen
   und nicht zu diesem Repository. Fehler darin bitte an die Pflegestelle der OKLABI melden
   (https://www.okstra.de/oklabi); im Servlet nur umgehen, wo es nötig ist, und den Behelf
