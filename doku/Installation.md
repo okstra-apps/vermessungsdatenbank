@@ -295,6 +295,11 @@ Die `server.xml` enthält damit ein Kennwort und sollte nur für das Konto des T
 sein. Statt fester Werte gehen Platzhalter für Umgebungsvariablen, etwa
 `password="${VERMDB_DB_PASSWORT}"` (siehe `doku/Konfiguration.md`, Abschnitt 6).
 
+**Fehlerseiten.** Bricht eine Anfrage mit einer Ausnahme ab, antwortet der Tomcat mit Status 500 und seiner Fehlerseite; die zeigt in der Vorgabe den Stacktrace und die Version des Tomcat. Das Image schaltet beides ab; für einen eigenen Tomcat in der `server.xml` innerhalb von `<Host>`:
+
+    <Valve className="org.apache.catalina.valves.ErrorReportValve"
+           showReport="false" showServerInfo="false" />
+
 **Webanwendung.** Das WAR nicht nach `webapps` kopieren, sondern als Verzeichnis
 `webapps/Okstra2Db` auspacken: Die `web.xml` der Installation liegt darin unter `WEB-INF/`,
 und ein WAR daneben würde der Tomcat neu auspacken und dabei die `web.xml` überschreiben.
