@@ -41,7 +41,7 @@ jobs:
           distribution: temurin
           java-version: 25
       # prüft auch die Prüfsumme des Gradle Wrapper
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       # Die Jars des OKLABI-Release lädt der Bau jedes Mal frisch von okstra.de und prüft
       # die Prüfsummen aus gradle.properties.
       - name: Bau und Unit-Tests
