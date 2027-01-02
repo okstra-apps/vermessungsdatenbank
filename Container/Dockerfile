@@ -13,7 +13,7 @@
 # Plattform linux/amd64: OKLABI 1.6.5.0 liefert nur Bibliotheken für amd64. Das native
 # Paket ubuntu-2404 passt zur Basis Ubuntu 24.04 (noble) des Tomcat-Image; beide sind
 # gemeinsam zu wechseln. Die Bau-Stufen laufen auf der Plattform des Rechners.
-ARG TOMCAT_BILD=tomcat:11.0.29-jdk25-temurin-noble@sha256:f74af2669a61dff7c5d2f540b2e1d9d9df0780d53270a631ed3d38c7c95b1a65
+ARG TOMCAT_BILD=tomcat:11.0.30-jdk25-temurin-noble@sha256:d72027fdf831f9c0544c3cbab762ba00f7a40db6eb06902667e4760ec9d22ff1
 ARG JDK_BILD=eclipse-temurin:25-jdk-noble@sha256:4ddc1a8bdaf283421df5487411aff10b797ccf1e06a339041005114c8f489b5c
 ARG PYTHON_BILD=python:3.14-slim-trixie@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
 ARG BAU=docker

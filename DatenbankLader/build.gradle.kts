@@ -47,8 +47,8 @@ dependencies {
 
     // Stellt der Tomcat bereit: Servlet-API 6.1 (Jakarta EE 11) und den
     // Verbindungspool, auf dessen BasicDataSource das Servlet die Datenquellen castet
-    compileOnly("org.apache.tomcat:tomcat-servlet-api:11.0.29")
-    compileOnly("org.apache.tomcat:tomcat-dbcp:11.0.29")
+    compileOnly("org.apache.tomcat:tomcat-servlet-api:11.0.30")
+    compileOnly("org.apache.tomcat:tomcat-dbcp:11.0.30")
 
     // Unit-Tests für Klassen ohne native OKLABI. Die Klassen von OKLABI.jar (ohne die
     // native Bibliothek) braucht OkstraSqlUtil schon beim Laden.

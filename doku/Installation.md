@@ -124,7 +124,7 @@ Gitterdateien.
 | Bestandteil | Version |
 |---|---|
 | Java | 25 (64 Bit), etwa OpenJDK aus der Distribution oder Eclipse Temurin; zum Bauen ein JDK |
-| Apache Tomcat | 11.0, mindestens 11.0.27 (Sicherheitskorrekturen), geprüft mit 11.0.29 |
+| Apache Tomcat | 11.0, mindestens 11.0.27 (Sicherheitskorrekturen), geprüft mit 11.0.30 |
 | PostgreSQL mit PostGIS | geprüft mit PostgreSQL 14/PostGIS 3.5 und PostgreSQL 18/PostGIS 3.6 |
 | Native OKLABI | 1.6.5.0 aus dem Release https://www.okstra.de/oklabi/Release-20260629 |
 | Python 3 | für die Einrichtung (OKLABI, Datenbank), nur Standardbibliothek |
@@ -410,10 +410,10 @@ es an); es wird in Schritt 8 gebraucht.
 **5. Tomcat** aus dem Archiv von Apache, unter einem eigenen Konto:
 
     useradd --system --home-dir /opt/tomcat --shell /usr/sbin/nologin tomcat
-    curl -fsSLO https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.29/bin/apache-tomcat-11.0.29.tar.gz
-    curl -fsSL https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.29/bin/apache-tomcat-11.0.29.tar.gz.sha512 | sha512sum -c -
+    curl -fsSLO https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.30/bin/apache-tomcat-11.0.30.tar.gz
+    curl -fsSL https://archive.apache.org/dist/tomcat/tomcat-11/v11.0.30/bin/apache-tomcat-11.0.30.tar.gz.sha512 | sha512sum -c -
     mkdir /opt/tomcat
-    tar -xzf apache-tomcat-11.0.29.tar.gz -C /opt/tomcat --strip-components=1
+    tar -xzf apache-tomcat-11.0.30.tar.gz -C /opt/tomcat --strip-components=1
     rm -rf /opt/tomcat/webapps/*
 
 **6. Webanwendung, Bibliotheken und Datenverzeichnisse** (2.5):
